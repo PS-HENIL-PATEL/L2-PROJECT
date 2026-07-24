@@ -1,0 +1,118 @@
+# =============================================================================
+# MCP NEXUS — Project Configuration (pyproject.toml)
+# =============================================================================
+#
+# WHY pyproject.toml?
+# -------------------
+# PEP 621 established pyproject.toml as the STANDARD way to define Python
+# project metadata. Before this, we had setup.py (imperative), setup.cfg
+# (declarative), and requirements.txt (just deps). pyproject.toml unifies
+# ALL of these into one file.
+#
+# WHY NOT setup.py?
+# -----------------
+# setup.py is executable Python code, which creates security risks (arbitrary
+# code execution during install). pyproject.toml is declarative — it describes
+# WHAT the project needs, not HOW to set it up.
+#
+# INTERVIEW QUESTION:
+# "What is PEP 621 and why did the Python community move to pyproject.toml?"
+# Answer: PEP 621 standardizes project metadata in pyproject.toml, replacing
+# the fragmented setup.py/setup.cfg/requirements.txt approach. It's declarative,
+# secure, and supported by all modern build tools (pip, uv, poetry, flit).
+# =============================================================================
+
+[project]
+name = "mcp-nexus"
+version = "1.0.0"
+description = "An Interactive Model Context Protocol Platform for AI Tool Integration, Inspection, Visualization, and Management."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Henil Patel"}
+]
+keywords = ["mcp", "model-context-protocol", "ai", "tools", "json-rpc"]
+
+# ---------------------------------------------------------------------------
+# DEPENDENCIES
+# ---------------------------------------------------------------------------
+# Each dependency is chosen deliberately. No bloat, no "just in case" packages.
+#
+# WHY pin minimum versions but not maximum?
+# We use >= (minimum) instead of == (exact) to allow compatible updates.
+# Exact pinning (==) is for deployment lockfiles, not project definitions.
+# This follows the "library vs application" dependency philosophy.
+# ---------------------------------------------------------------------------
+dependencies = [
+    # --- Core Backend ---
+    "fastapi>=0.115.0",           # Async web framework — our API layer
+    "uvicorn[standard]>=0.32.0",  # ASGI server to run FastAPI
+    "pydantic>=2.10.0",           # Data validation — used by both FastAPI and MCP
+    "pydantic-settings>=2.6.0",   # Environment-based configuration management
+
+    # --- MCP SDK ---
+    "mcp>=1.9.0",                 # Official Model Context Protocol SDK by Anthropic
+
+    # --- Frontend ---
+    "streamlit>=1.45.0",          # Dashboard UI framework
+
+    # --- HTTP Client ---
+    "httpx>=0.28.0",              # Async HTTP client (used by Streamlit → FastAPI)
+
+    # --- Utilities ---
+    "python-dotenv>=1.1.0",       # Load .env files for local development
+    "rich>=14.0.0",               # Beautiful terminal output and logging
+
+    # --- LLM Client ---
+    "openai>=1.40.0",              # OpenAI-compatible client (Gemini, Groq, Ollama)
+
+    # --- MCP Server Dependencies ---
+    "textblob>=0.18.0",            # NLP server: sentiment analysis
+    "psutil>=6.0.0",               # DevOps server: system metrics
+    "pandas>=2.0.0",               # Database server: SQL query results
+]
+
+[project.optional-dependencies]
+# Development dependencies — not needed in production
+dev = [
+    "pytest>=8.3.0",              # Testing framework
+    "pytest-asyncio>=1.0.0",      # Async test support
+    "pytest-cov>=6.0.0",          # Test coverage reporting
+    "ruff>=0.11.0",               # Linter + formatter (replaces black + flake8 + isort)
+]
+
+# ---------------------------------------------------------------------------
+# TOOL CONFIGURATIONS
+# ---------------------------------------------------------------------------
+# WHY configure tools here instead of separate config files?
+# Centralization. Having .flake8, .black, .isort, pytest.ini scattered across
+# the project root is messy. pyproject.toml is the single source of truth.
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+# WHY asyncio_mode = "auto"?
+# MCP operations are async. We want pytest to automatically handle async
+# test functions without requiring @pytest.mark.asyncio on every test.
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.ruff]
+# WHY Ruff instead of Black + Flake8 + isort?
+# Ruff is a single tool written in Rust that replaces ALL THREE.
+# It's 10-100x faster and configured in one place.
+# Industry adoption: used by FastAPI, Pydantic, Polars, and many major projects.
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort (import sorting)
+    "N",    # pep8-naming
+    "UP",   # pyupgrade (modern Python syntax)
+]

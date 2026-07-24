@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Nexus</title>
+    
+    <!-- Premium Variable Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- CRITICAL CACHE BYPASS: Injecting layout CSS directly into HTML -->
+    <style>
+        /* Modern 12-Column Grid Container */
+        .saas-dashboard-grid {
+            display: grid !important;
+            grid-template-columns: repeat(12, 1fr) !important;
+            gap: var(--space-6) !important;
+            width: 100% !important;
+        }
+
+        /* Base Card Styling */
+        .saas-card {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 24px !important;
+            padding: var(--space-6) !important;
+            transition: transform var(--transition-spring), box-shadow var(--transition-spring), border-color var(--transition-spring) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+        }
+
+        .saas-card::before {
+            content: '' !important;
+            position: absolute !important;
+            top: 0 !important; left: 0 !important; right: 0 !important;
+            height: 1px !important;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent) !important;
+            opacity: 0 !important;
+            transition: opacity var(--transition-spring) !important;
+        }
+
+        .saas-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: var(--shadow-elevated) !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        .saas-card:hover::before {
+            opacity: 1 !important;
+        }
+
+        /* Grid Spans */
+        .col-span-12 { grid-column: span 12 !important; }
+        .col-span-6  { grid-column: span 6 !important; }
+        .col-span-4  { grid-column: span 4 !important; }
+        .col-span-3  { grid-column: span 3 !important; }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .col-span-3 { grid-column: span 6 !important; }
+        }
+        @media (max-width: 768px) {
+            .col-span-6, .col-span-4, .col-span-3 { grid-column: span 12 !important; }
+        }
+
+        /* Specific Card Layouts */
+        .saas-hero {
+            padding: var(--space-8) !important;
+            justify-content: center !important;
+        }
+
+        .hero-title {
+            font-size: 2.25rem !important;
+            font-weight: 700 !important;
+            color: #fff !important;
+            margin-bottom: var(--space-3) !important;
+            letter-spacing: -0.03em !important;
+            line-height: 1.1 !important;
+        }
+
+        .hero-description {
+            font-size: 1.125rem !important;
+            color: var(--text-secondary) !important;
+            line-height: 1.6 !important;
+            max-width: 70ch !important;
+        }
+
+        .card-icon-header {
+            margin-bottom: var(--space-4) !important;
+        }
+
+        .saas-icon {
+            width: 48px !important;
+            height: 48px !important;
+            border-radius: var(--radius-md) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .card-title {
+            font-size: 1.25rem !important;
+            font-weight: 600 !important;
+            color: #fff !important;
+            margin-bottom: var(--space-2) !important;
+        }
+
+        .card-text {
+            font-size: 0.95rem !important;
+            color: var(--text-secondary) !important;
+            line-height: 1.6 !important;
+        }
+
+        /* Metrics Cards */
+        .saas-metric {
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: var(--space-5) !important;
+            padding: var(--space-6) !important;
+        }
+
+        .metric-icon {
+            width: 64px !important;
+            height: 64px !important;
+            border-radius: var(--radius-md) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
+        }
+
+        .metric-data {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .metric-number {
+            font-size: 3rem !important;
+            font-weight: 700 !important;
+            line-height: 1 !important;
+            color: #fff !important;
+            font-family: var(--font-mono) !important;
+            letter-spacing: -0.05em !important;
+            margin-bottom: 4px !important;
+        }
+
+        .metric-label {
+            font-size: 0.85rem !important;
+            color: var(--text-secondary) !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+            font-weight: 500 !important;
+        }
+
+        /* Infrastructure Header */
+        .card-header-row {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: flex-start !important;
+            margin-bottom: var(--space-6) !important;
+        }
+
+        /* Activity Feed */
+        .activity-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: var(--space-4) !important;
+            margin-top: var(--space-4) !important;
+        }
+
+        .activity-item {
+            display: flex !important;
+            align-items: flex-start !important;
+            gap: var(--space-3) !important;
+            padding: var(--space-3) !important;
+            background: rgba(255, 255, 255, 0.03) !important;
+            border-radius: var(--radius-sm) !important;
+            border: 1px solid rgba(255, 255, 255, 0.04) !important;
+        }
+
+        .activity-content {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2px !important;
+        }
+
+        .activity-text {
+            font-size: 0.95rem !important;
+            color: var(--text-primary) !important;
+        }
+
+        .activity-time {
+            font-size: 0.8rem !important;
+            color: var(--text-tertiary) !important;
+        }
+
+        /* Logs */
+        .logs-container {
+            background: #0D1117 !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: var(--radius-md) !important;
+            padding: var(--space-4) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+            font-family: var(--font-mono) !important;
+            font-size: 0.85rem !important;
+            color: #8b949e !important;
+            margin-top: var(--space-4) !important;
+            height: 100% !important;
+        }
+
+        .log-debug { color: var(--text-tertiary) !important; }
+
+        /* Aggressive reset to prevent LLM hallucinations from causing overlapping elements */
+        .markdown-body * {
+            position: relative !important;
+            float: none !important;
+            clear: both !important;
+        }
+        .markdown-body li {
+            min-height: 1.5em !important;
+        }
+
+        /* --- PREMIUM THEME-HARMONIZED LINK STYLING (CHATS & CONTENT ONLY) --- */
+        .markdown-body a, .chat-history-container a, .chat-message a, .context-card a {
+            color: #38bdf8 !important;
+            text-decoration: none !important;
+            font-weight: 500 !important;
+            border-bottom: 1px dashed rgba(56, 189, 248, 0.4) !important;
+            transition: all 0.2s ease-in-out !important;
+            padding-bottom: 1px !important;
+        }
+
+        .markdown-body a:hover, .chat-history-container a:hover, .chat-message a:hover, .context-card a:hover {
+            color: #7dd3fc !important;
+            border-bottom-style: solid !important;
+            border-bottom-color: #7dd3fc !important;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5) !important;
+        }
+
+        .markdown-body a:visited, .chat-history-container a:visited, .chat-message a:visited, .context-card a:visited {
+            color: #38bdf8 !important;
+        }
+
+        /* --- CRITICAL VIEW CONTAINER ISOLATION RULES --- */
+        .view-container {
+            display: none !important;
+            opacity: 0;
+            width: 100%;
+            visibility: hidden;
+        }
+
+        .view-container.active {
+            display: block !important;
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Markdown & Syntax Highlighting (Premium AI Styling) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+    <!-- Premium Aurora Background Environment -->
+    <div class="ambient-background">
+        <div class="aurora"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <div id="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="hexagon" stroke-width="1.5" color="#000000"></i>
+                </div>
+                <span class="brand-name">MCP Nexus</span>
+            </div>
+            
+            <div class="nav-group">
+                <div class="nav-label">Platform</div>
+                <a class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-grid" stroke-width="1.5"></i> Dashboard
+                </a>
+                <a class="nav-item" data-view="chat">
+                    <i data-lucide="sparkles" stroke-width="1.5"></i> Nexus Chat
+                </a>
+            </div>
+            
+            <div class="nav-group">
+                <div class="nav-label">Explorer</div>
+                <a class="nav-item" data-view="servers">
+                    <i data-lucide="hard-drive" stroke-width="1.5"></i> Servers
+                </a>
+                <a class="nav-item" data-view="tools">
+                    <i data-lucide="blocks" stroke-width="1.5"></i> Tools
+                </a>
+                <a class="nav-item" data-view="explorer">
+                    <i data-lucide="book-open" stroke-width="1.5"></i> Resources & Prompts
+                </a>
+                <a class="nav-item" data-view="inspector">
+                    <i data-lucide="activity" stroke-width="1.5"></i> RPC Inspector
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">Monitoring</div>
+                <a class="nav-item" data-view="observability">
+                    <i data-lucide="telescope" stroke-width="1.5"></i> Observability
+                </a>
+            </div>
+
+            </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="view-container active">
+                <header class="view-header">
+                    <h1 class="page-title">Mission Control</h1>
+                    <p class="page-subtitle">Real-time overview of your distributed MCP ecosystem.</p>
+                </header>
+                
+                <div class="saas-dashboard-grid">
+                    
+                    <!-- 1. Full Width Hero About Card -->
+                    <div class="saas-card saas-hero col-span-12">
+                        <div class="hero-content">
+                            <h2 class="hero-title">About MCP Nexus</h2>
+                            <p class="hero-description">
+                                Nexus intelligently routes your queries across multiple language models (Ollama, Gemini, Groq) and dynamically invokes specialized Model Context Protocol (MCP) servers to perform live actions, query databases, read files, and execute commands on your local environment.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Feature Cards (6 columns each) -->
+                    <div class="saas-card saas-feature col-span-6">
+                        <div class="card-icon-header">
+                            <div class="saas-icon bg-emerald"><i data-lucide="zap" width="20"></i></div>
+                        </div>
+                        <h3 class="card-title">Intelligent Routing</h3>
+                        <p class="card-text">Selects the best language model automatically based on task context and complexity.</p>
+                    </div>
+
+                    <div class="saas-card saas-feature col-span-6">
+                        <div class="card-icon-header">
+                            <div class="saas-icon bg-indigo"><i data-lucide="cpu" width="20"></i></div>
+                        </div>
+                        <h3 class="card-title">MCP Extensibility</h3>
+                        <p class="card-text">Connects securely to local tools, granting models access to your files, databases, and APIs.</p>
+                    </div>
+
+                    <!-- 3. Metrics (3 columns each) -->
+                    <div class="saas-card saas-metric col-span-3">
+                        <div class="metric-icon bg-emerald-dim"><i data-lucide="server" width="28"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-number" id="metric-servers">0</span>
+                            <span class="metric-label">Active Servers</span>
+                        </div>
+                    </div>
+
+                    <div class="saas-card saas-metric col-span-3">
+                        <div class="metric-icon bg-indigo-dim"><i data-lucide="blocks" width="28"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-number" id="metric-tools">--</span>
+                            <span class="metric-label">Available Tools</span>
+                        </div>
+                    </div>
+
+                    <div class="saas-card saas-metric col-span-3">
+                        <div class="metric-icon bg-purple-dim"><i data-lucide="layers" width="28"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-number" id="metric-models">3</span>
+                            <span class="metric-label">Connected Models</span>
+                        </div>
+                    </div>
+
+                    <div class="saas-card saas-metric col-span-3">
+                        <div class="metric-icon bg-blue-dim"><i data-lucide="activity" width="28"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-number" id="metric-requests">0</span>
+                            <span class="metric-label">Session Requests</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Connected Infrastructure -->
+                    <div class="saas-card saas-infra col-span-12">
+                        <div class="card-header-row">
+                            <div class="header-titles">
+                                <h3 class="card-title">Connected Infrastructure</h3>
+                                <p class="card-text">Active MCP nodes providing tools and context to the network.</p>
+                            </div>
+                            <button class="premium-button" id="sync-network-btn" style="display: flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #fff; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;">
+                                <i data-lucide="refresh-cw" stroke-width="1.5" width="16"></i> Sync Network
+                            </button>
+                        </div>
+                        <div class="server-grid" id="dashboard-server-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- 5. Recent Activity & Logs -->
+                    <div class="saas-card saas-activity col-span-6">
+                        <h3 class="card-title">Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon color-emerald"><i data-lucide="check-circle" width="16"></i></div>
+                                <div class="activity-content">
+                                    <span class="activity-text">Nexus core system initialized</span>
+                                    <span class="activity-time">Just now</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon color-indigo"><i data-lucide="server" width="16"></i></div>
+                                <div class="activity-content">
+                                    <span class="activity-text">Connected to local SQLite database</span>
+                                    <span class="activity-time">5 mins ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="saas-card saas-logs col-span-6">
+                        <h3 class="card-title">System Logs</h3>
+                        <div class="logs-container">
+                            <code>[INFO] Auto-routing engine online.</code>
+                            <code>[INFO] Awaiting initial prompts.</code>
+                            <code class="log-debug">[DEBUG] Memory profile nominal.</code>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            
+            <!-- Chat & Request Flow View -->
+            <section id="view-chat" class="view-container">
+                <div class="chat-workspace-layout">
+                    
+
+                    <!-- COLUMN 3: Main Chat Panel -->
+                    <div class="chat-main-panel">
+                        <div class="chat-header-bar">
+                            <div class="chat-header-left">
+                                <div class="header-avatar"><i data-lucide="hexagon" width="20"></i></div>
+                                <div class="header-info">
+                                    <div class="header-name">Nexus AI <span class="badge-online">Online</span></div>
+                                </div>
+                            </div>
+                            <div class="chat-header-actions">
+                                <button class="header-action-btn"><i data-lucide="copy" width="16"></i></button>
+                                <button class="header-action-btn"><i data-lucide="more-horizontal" width="16"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="chat-history-container" id="chat-history">
+
+                        </div>
+                        
+                        <!-- Static Input Dock -->
+                        <div class="static-input-dock">
+                            <!-- Suggestion Chips -->
+                            <div class="dock-suggestions" id="suggestion-chips">
+                                <button class="dock-chip" data-prompt="Search the web for latest AI news"><i data-lucide="globe" width="16"></i> Web Search</button>
+                                <button class="dock-chip" data-prompt="List out all the repository of user henil0109"><i data-lucide="github" width="16"></i> GitHub Repos</button>
+                                <button class="dock-chip" data-prompt="Run a weather check for Tokyo"><i data-lucide="cloud" width="16"></i> Weather Check</button>
+                                <button class="dock-chip" data-prompt="Get stock market quote for AAPL"><i data-lucide="trending-up" width="16"></i> Stock Quote</button>
+                            </div>
+
+                            <!-- Floating Live Generation Status Badge -->
+                            <div class="floating-status-dock" id="floating-status-dock">
+                                <i data-lucide="loader-2" class="spin" width="14" style="color: var(--accent-emerald);"></i>
+                                <span id="floating-status-text">Nexus AI is initializing...</span>
+                            </div>
+
+                            <div class="dock-input-wrapper" id="dock-input-wrapper">
+                                <textarea id="chat-input" class="dock-textarea" rows="1" placeholder="Ask anything, use @ to mention tools..." autocomplete="off"></textarea>
+                                
+                                <div class="dock-toolbar">
+                                    <div class="dock-toolbar-left">
+                                        <div style="position: relative; display: inline-block;">
+                                            <button class="dock-dropdown-btn" id="tools-dropdown-btn">
+                                                Tools <i data-lucide="chevron-down" width="16"></i>
+                                            </button>
+                                            <div id="tools-dropdown-menu" style="display: none; position: absolute; bottom: 100%; left: 0; margin-bottom: 8px; background: rgba(20,20,20,0.95); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px; min-width: 260px; max-height: 280px; overflow-y: auto; box-shadow: 0 8px 32px rgba(0,0,0,0.6); z-index: 100;">
+                                                <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; padding: 4px 8px; margin-bottom: 4px; font-weight: 600;">Web Search & Intelligence</div>
+                                                <button class="dropdown-item" data-template="Search the web for [query]">🌐 Web Search</button>
+                                                <button class="dropdown-item" data-template="Search for breaking news about [topic]">📰 Search News</button>
+                                                <button class="dropdown-item" data-template="Get Wikipedia summary for [topic]">📚 Wikipedia Summary</button>
+                                                <button class="dropdown-item" data-template="Fetch and read contents of web page [URL]">📄 Read Web Page</button>
+
+                                                <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; padding: 4px 8px; margin-bottom: 4px; margin-top: 8px; font-weight: 600;">Finance & Stock Market</div>
+                                                <button class="dropdown-item" data-template="Get real-time stock quote for [symbol]">📈 Stock Quote</button>
+                                                <button class="dropdown-item" data-template="Get live crypto price for [coin]">🪙 Crypto Rates</button>
+                                                <button class="dropdown-item" data-template="Convert [amount] [from_currency] to [to_currency]">💱 Currency Converter</button>
+                                                <button class="dropdown-item" data-template="Get financial market news about [topic]">📰 Market News</button>
+                                                <button class="dropdown-item" data-template="Calculate investment growth for [principal] at [rate]% over [years] years">💰 Compound Interest</button>
+
+                                                <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; padding: 4px 8px; margin-bottom: 4px; margin-top: 8px; font-weight: 600;">GitHub Integration</div>
+                                                <button class="dropdown-item" data-template="List out all the repository of user [username]">🐙 List User Repositories</button>
+                                                <button class="dropdown-item" data-template="Run the repo_analyzer prompt for [username]">📊 Repo Analyzer (Prompt)</button>
+                                                <button class="dropdown-item" data-template="Search GitHub for repositories matching [query]">🔍 Search Repositories</button>
+
+                                                <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; padding: 4px 8px; margin-bottom: 4px; margin-top: 8px; font-weight: 600;">Weather & Geo</div>
+                                                <button class="dropdown-item" data-template="Get current weather for [city]">☀️ Current Weather</button>
+                                                <button class="dropdown-item" data-template="Get weather forecast for [city]">🌧️ Weather Forecast</button>
+                                                <button class="dropdown-item" data-template="Check air quality for [city]">🍃 Air Quality Index</button>
+
+                                                <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; padding: 4px 8px; margin-bottom: 4px; margin-top: 8px; font-weight: 600;">Database Analytics</div>
+                                                <button class="dropdown-item" data-template="Run a SQL query to get [data] from the Database">💾 Query Database</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="dock-toolbar-right">
+                                        <button class="dock-send-btn" id="send-msg-btn"><i data-lucide="send" width="18"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 4: Context Panel (Structured Cards) -->
+                    <div class="chat-context-panel">
+                        
+                        <!-- Request Summary -->
+                        <div class="context-card">
+                            <div class="context-card-header">REQUEST SUMMARY</div>
+                            <div class="context-card-body">
+                                <div class="context-summary" id="req-summary-text" style="color: var(--text-tertiary); font-style: italic;">No active request.</div>
+                                <div class="context-meta-grid">
+                                    <div class="c-meta-col">
+                                        <div class="c-meta-label">Time</div>
+                                        <div class="c-meta-value" id="req-time">--:--:--</div>
+                                    </div>
+                                    <div class="c-meta-col">
+                                        <div class="c-meta-label">Mode</div>
+                                        <div class="c-meta-value">AI + Tools</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Execution Status -->
+                        <div class="context-card">
+                            <div class="context-card-header">EXECUTION STATUS</div>
+                            <div class="context-card-body p-0">
+                                <div id="exec-status-list" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0;">
+                                    <div class="exec-step" style="color: var(--text-tertiary);">
+                                        <div class="step-icon"><i data-lucide="minus" width="16"></i></div>
+                                        Waiting for input...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Active Tool -->
+                        <div class="context-card active-tool-card">
+                            <div class="context-card-header">ACTIVE TOOL</div>
+                            <div class="context-card-body tool-status-display">
+                                <div class="tool-info-row">
+                                    <div class="tool-icon-large" style="width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-tertiary);">
+                                        <i data-lucide="blocks" width="18"></i>
+                                    </div>
+                                    <div class="tool-details">
+                                        <span class="tool-name" style="color: var(--text-secondary);">Idle</span>
+                                        <span class="tool-state" style="color: var(--text-tertiary);">No tool running</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggested Actions -->
+                        <div class="context-card">
+                            <div class="context-card-header">SUGGESTED ACTIONS</div>
+                            <div class="context-card-body p-0">
+                                <div class="suggested-actions-grid">
+                                    <div id="suggested-actions-container" style="display: contents;">
+                                    <span style="color: var(--text-tertiary); font-size: 12px; grid-column: span 2; text-align: center; padding: 8px;">No suggestions available</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Request Metadata -->
+                        <div class="context-card">
+                            <div class="context-card-header">REQUEST METADATA</div>
+                            <div class="context-card-body p-0">
+                                <table class="meta-table">
+                                    <tr>
+                                        <td>Model</td>
+                                        <td class="text-right text-orange" id="meta-model"><i data-lucide="sparkles" width="12"></i> Detecting...</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tokens</td>
+                                        <td class="text-right">1,842</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Response Time</td>
+                                        <td class="text-right" id="meta-latency">2.48s</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Context Length</td>
+                                        <td class="text-right">12,450</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Timestamp</td>
+                                        <td class="text-right">Just now</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Servers View -->
+            <section id="view-servers" class="view-container">
+                <header class="view-header">
+                    <h1 class="page-title">Server Explorer</h1>
+                    <p class="page-subtitle">Deep inspection of connected MCP nodes and capabilities.</p>
+                </header>
+                <div class="server-grid expanded" id="full-server-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+            
+            <!-- Tools View -->
+            <section id="view-tools" class="view-container">
+                <header class="view-header">
+                    <h1 class="page-title">Tools Registry</h1>
+                    <p class="page-subtitle">Available tools across all connected MCP servers.</p>
+                </header>
+                <div class="server-grid expanded" id="tools-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+            
+            <!-- RPC Inspector View -->
+            <section id="view-inspector" class="view-container">
+                <header class="view-header">
+                    <h1 class="page-title">RPC Inspector</h1>
+                    <p class="page-subtitle">Live JSON-RPC traffic monitoring.</p>
+                </header>
+                
+                <div class="split-layout">
+                    <!-- Left: Request List -->
+                    <div class="glow-wrapper rpc-list-panel">
+                        <div class="glass-card list-container">
+                            <h3 class="panel-title">Recent Traffic</h3>
+                            <div class="rpc-list" id="rpc-list">
+                                <div class="rpc-item success active">
+                                    <div class="rpc-method">tools/call</div>
+                                    <div class="rpc-meta">23ms • github_server</div>
+                                </div>
+                                <div class="rpc-item success">
+                                    <div class="rpc-method">resources/list</div>
+                                    <div class="rpc-meta">12ms • filesystem</div>
+                                </div>
+                                <div class="rpc-item error">
+                                    <div class="rpc-method">tools/call</div>
+                                    <div class="rpc-meta">145ms • unknown_server</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: JSON Viewer -->
+                    <div class="glow-wrapper json-panel">
+                        <div class="glass-card json-container">
+                            <div class="json-header">
+                                <span>Payload Details</span>
+                                <button class="icon-btn"><i data-lucide="copy" width="16"></i></button>
+                            </div>
+                            <pre class="json-viewer"><code>{
+  "jsonrpc": "2.0",
+  "id": "req_1",
+  "method": "tools/call",
+  "params": {
+    "name": "list_files",
+    "arguments": {
+      "path": "./src"
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resources & Prompts Explorer View -->
+            <section id="view-explorer" class="view-container">
+                <header class="view-header">
+                    <h1 class="page-title">Resources & Prompts</h1>
+                    <p class="page-subtitle">Explore MCP Resources (read-only context) and Prompts (reusable templates) from all connected servers.</p>
+                </header>
+                
+                <div class="explorer-tabs">
+                    <button class="explorer-tab active" data-tab="resources-tab">
+                        <i data-lucide="database" stroke-width="1.5" width="16"></i> Resources
+                    </button>
+                    <button class="explorer-tab" data-tab="prompts-tab">
+                        <i data-lucide="message-square-text" stroke-width="1.5" width="16"></i> Prompts
+                    </button>
+                </div>
+                
+                <!-- Resources Tab -->
+                <div id="resources-tab" class="explorer-panel active">
+                    <div class="explorer-grid" id="resources-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <!-- Prompts Tab -->
+                <div id="prompts-tab" class="explorer-panel">
+                    <div class="explorer-grid" id="prompts-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <!-- Detail Panel -->
+                <div class="glow-wrapper" id="explorer-detail-wrapper" style="display: none; margin-top: 24px;">
+                    <div class="glass-card" style="padding: 24px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <h3 class="panel-title" id="explorer-detail-title">Detail</h3>
+                            <button class="icon-btn" id="close-detail-btn"><i data-lucide="x" width="16"></i></button>
+                        </div>
+                        <div id="explorer-detail-instructions"></div>
+                        <pre class="json-viewer" id="explorer-detail-content"><code>Select a resource or prompt to view its contents.</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================ -->
+            <!-- OBSERVABILITY PLATFORM                                            -->
+            <!-- ================================================================ -->
+            <section id="view-observability" class="view-container">
+                <header class="view-header">
+                    <h1 class="page-title">Observability</h1>
+                    <p class="page-subtitle">End-to-end visibility into system health, LLM performance, tool execution, and infrastructure.</p>
+                </header>
+
+                <!-- Sub-Tab Navigation -->
+                <div class="obs-tabs" id="obs-tabs">
+                    <button class="obs-tab active" data-obs-tab="overview">
+                        <i data-lucide="layout-dashboard" width="15"></i> Overview
+                    </button>
+                    <button class="obs-tab" data-obs-tab="traces">
+                        <i data-lucide="git-branch" width="15"></i> Traces
+                    </button>
+                    <button class="obs-tab" data-obs-tab="llm">
+                        <i data-lucide="brain" width="15"></i> LLM Analytics
+                    </button>
+                    <button class="obs-tab" data-obs-tab="tools">
+                        <i data-lucide="wrench" width="15"></i> Tool Metrics
+                    </button>
+                    <button class="obs-tab" data-obs-tab="logs">
+                        <i data-lucide="scroll-text" width="15"></i> Logs
+                    </button>
+                    <button class="obs-tab" data-obs-tab="errors">
+                        <i data-lucide="alert-triangle" width="15"></i> Errors
+                    </button>
+                    <button class="obs-tab" data-obs-tab="system">
+                        <i data-lucide="cpu" width="15"></i> System
+                    </button>
+                </div>
+
+                <!-- ====== OVERVIEW TAB ====== -->
+                <div class="obs-panel active" id="obs-panel-overview">
+                    <!-- Status Header Bar -->
+                    <div class="obs-status-bar" id="obs-status-bar">
+                        <div class="obs-status-indicator" id="obs-health-indicator">
+                            <div class="status-pulse healthy"></div>
+                            <span id="obs-health-text">System Healthy</span>
+                        </div>
+                        <div class="obs-uptime">Uptime: <span id="obs-uptime">--</span></div>
+                        <div class="obs-last-updated">Updated: <span id="obs-last-updated">--</span></div>
+                        <button class="obs-refresh-btn" id="obs-refresh-btn">
+                            <i data-lucide="refresh-cw" width="14"></i> Refresh
+                        </button>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="obs-kpi-grid">
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background: rgba(52,211,153,0.15); color: #34d399;">
+                                <i data-lucide="arrow-up-down" width="20"></i>
+                            </div>
+                            <div class="obs-kpi-data">
+                                <div class="obs-kpi-value" id="kpi-http-total">0</div>
+                                <div class="obs-kpi-label">HTTP Requests</div>
+                            </div>
+                        </div>
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background: rgba(99,102,241,0.15); color: #818cf8;">
+                                <i data-lucide="brain" width="20"></i>
+                            </div>
+                            <div class="obs-kpi-data">
+                                <div class="obs-kpi-value" id="kpi-llm-total">0</div>
+                                <div class="obs-kpi-label">LLM Calls</div>
+                            </div>
+                        </div>
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background: rgba(251,191,36,0.15); color: #fbbf24;">
+                                <i data-lucide="wrench" width="20"></i>
+                            </div>
+                            <div class="obs-kpi-data">
+                                <div class="obs-kpi-value" id="kpi-tool-total">0</div>
+                                <div class="obs-kpi-label">Tool Calls</div>
+                            </div>
+                        </div>
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background: rgba(239,68,68,0.15); color: #f87171;">
+                                <i data-lucide="alert-circle" width="20"></i>
+                            </div>
+                            <div class="obs-kpi-data">
+                                <div class="obs-kpi-value" id="kpi-errors">0</div>
+                                <div class="obs-kpi-label">Errors</div>
+                            </div>
+                        </div>
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background: rgba(56,189,248,0.15); color: #38bdf8;">
+                                <i data-lucide="timer" width="20"></i>
+                            </div>
+                            <div class="obs-kpi-data">
+                                <div class="obs-kpi-value" id="kpi-latency">--</div>
+                                <div class="obs-kpi-label">HTTP p95 Latency</div>
+                            </div>
+                        </div>
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background: rgba(167,139,250,0.15); color: #a78bfa;">
+                                <i data-lucide="coins" width="20"></i>
+                            </div>
+                            <div class="obs-kpi-data">
+                                <div class="obs-kpi-value" id="kpi-tokens">0</div>
+                                <div class="obs-kpi-label">Total Tokens</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="obs-charts-row">
+                        <div class="obs-chart-card">
+                            <div class="obs-chart-header">
+                                <span class="obs-chart-title">HTTP Request Latency</span>
+                                <span class="obs-chart-sub">Response time over last 50 requests</span>
+                            </div>
+                            <canvas id="chart-http-latency" height="80"></canvas>
+                        </div>
+                        <div class="obs-chart-card">
+                            <div class="obs-chart-header">
+                                <span class="obs-chart-title">LLM Call Latency</span>
+                                <span class="obs-chart-sub">AI response time over last 50 calls</span>
+                            </div>
+                            <canvas id="chart-llm-latency" height="80"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Live Event Feed -->
+                    <div class="obs-card">
+                        <div class="obs-card-header">
+                            <span class="obs-card-title"><i data-lucide="radio" width="14"></i> Live Event Feed</span>
+                            <div class="obs-live-dot"></div>
+                        </div>
+                        <div class="obs-event-feed" id="obs-event-feed">
+                            <div class="obs-feed-empty">Waiting for events...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== TRACES TAB ====== -->
+                <div class="obs-panel" id="obs-panel-traces">
+                    <div class="obs-card">
+                        <div class="obs-card-header">
+                            <span class="obs-card-title"><i data-lucide="git-branch" width="14"></i> Recent Request Traces</span>
+                            <button class="obs-mini-btn" id="traces-refresh-btn"><i data-lucide="refresh-cw" width="13"></i></button>
+                        </div>
+                        <div id="traces-list" class="obs-traces-list">
+                            <div class="obs-empty-state">No traces yet. Send a chat message to generate traces.</div>
+                        </div>
+                    </div>
+
+                    <!-- Trace Detail Waterfall -->
+                    <div class="obs-card" id="trace-detail-card" style="display:none;">
+                        <div class="obs-card-header">
+                            <span class="obs-card-title" id="trace-detail-title">Trace Detail</span>
+                            <button class="obs-mini-btn" id="trace-detail-close"><i data-lucide="x" width="13"></i></button>
+                        </div>
+                        <div id="trace-waterfall" class="obs-waterfall"></div>
+                    </div>
+                </div>
+
+                <!-- ====== LLM ANALYTICS TAB ====== -->
+                <div class="obs-panel" id="obs-panel-llm">
+                    <!-- Stats Row -->
+                    <div class="obs-kpi-grid" style="grid-template-columns: repeat(4, 1fr);">
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background:rgba(99,102,241,0.15);color:#818cf8;"><i data-lucide="zap" width="20"></i></div>
+                            <div class="obs-kpi-data"><div class="obs-kpi-value" id="llm-total-calls">0</div><div class="obs-kpi-label">Total Calls</div></div>
+                        </div>
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background:rgba(52,211,153,0.15);color:#34d399;"><i data-lucide="text" width="20"></i></div>
+                            <div class="obs-kpi-data"><div class="obs-kpi-value" id="llm-prompt-tokens">0</div><div class="obs-kpi-label">Prompt Tokens</div></div>
+                        </div>
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background:rgba(251,191,36,0.15);color:#fbbf24;"><i data-lucide="message-square" width="20"></i></div>
+                            <div class="obs-kpi-data"><div class="obs-kpi-value" id="llm-completion-tokens">0</div><div class="obs-kpi-label">Completion Tokens</div></div>
+                        </div>
+                        <div class="obs-kpi-card">
+                            <div class="obs-kpi-icon" style="background:rgba(239,68,68,0.15);color:#f87171;"><i data-lucide="x-circle" width="20"></i></div>
+                            <div class="obs-kpi-data"><div class="obs-kpi-value" id="llm-error-rate">0%</div><div class="obs-kpi-label">Error Rate</div></div>
+                        </div>
+                    </div>
+
+                    <div class="obs-charts-row">
+                        <div class="obs-chart-card">
+                            <div class="obs-chart-header"><span class="obs-chart-title">Provider Distribution</span></div>
+                            <canvas id="chart-providers" height="150"></canvas>
+                        </div>
+                        <div class="obs-chart-card">
+                            <div class="obs-chart-header"><span class="obs-chart-title">LLM Latency Distribution</span><span class="obs-chart-sub">Last 50 calls</span></div>
+                            <canvas id="chart-llm-latency-hist" height="150"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Call History Table -->
+                    <div class="obs-card">
+                        <div class="obs-card-header"><span class="obs-card-title">Recent LLM Calls</span></div>
+                        <div class="obs-table-wrapper">
+                            <table class="obs-table" id="llm-calls-table">
+                                <thead><tr><th>Time</th><th>Provider</th><th>Model</th><th>Latency</th><th>Prompt Tokens</th><th>Status</th></tr></thead>
+                                <tbody id="llm-calls-body"><tr><td colspan="6" class="obs-empty-state">No LLM calls recorded yet.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== TOOL METRICS TAB ====== -->
+                <div class="obs-panel" id="obs-panel-tools">
+                    <div class="obs-charts-row">
+                        <div class="obs-chart-card">
+                            <div class="obs-chart-header"><span class="obs-chart-title">Tool Invocations by Server</span></div>
+                            <canvas id="chart-tool-servers" height="150"></canvas>
+                        </div>
+                        <div class="obs-chart-card">
+                            <div class="obs-chart-header"><span class="obs-chart-title">Tool Call Latency</span><span class="obs-chart-sub">Last 50 executions</span></div>
+                            <canvas id="chart-tool-latency" height="150"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Per-Tool Summary Table -->
+                    <div class="obs-card">
+                        <div class="obs-card-header"><span class="obs-card-title">Per-Tool Performance</span></div>
+                        <div class="obs-table-wrapper">
+                            <table class="obs-table" id="tool-summary-table">
+                                <thead><tr><th>Tool</th><th>Server</th><th>Calls</th><th>Errors</th><th>Success %</th><th>Avg Latency</th></tr></thead>
+                                <tbody id="tool-summary-body"><tr><td colspan="6" class="obs-empty-state">No tool calls recorded yet.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recent Tool Calls -->
+                    <div class="obs-card">
+                        <div class="obs-card-header"><span class="obs-card-title">Recent Tool Executions</span></div>
+                        <div class="obs-table-wrapper">
+                            <table class="obs-table" id="tool-calls-table">
+                                <thead><tr><th>Time</th><th>Tool</th><th>Server</th><th>Latency</th><th>Status</th></tr></thead>
+                                <tbody id="tool-calls-body"><tr><td colspan="5" class="obs-empty-state">No tool calls recorded yet.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== LOGS TAB ====== -->
+                <div class="obs-panel" id="obs-panel-logs">
+                    <div class="obs-logs-toolbar">
+                        <div class="obs-log-filters">
+                            <button class="obs-log-filter active" data-log-level="ALL">ALL</button>
+                            <button class="obs-log-filter" data-log-level="DEBUG">DEBUG</button>
+                            <button class="obs-log-filter" data-log-level="INFO">INFO</button>
+                            <button class="obs-log-filter" data-log-level="WARNING">WARN</button>
+                            <button class="obs-log-filter" data-log-level="ERROR">ERROR</button>
+                        </div>
+                        <input type="text" class="obs-search-input" id="log-search" placeholder="Search logs...">
+                        <button class="obs-mini-btn" id="logs-refresh-btn"><i data-lucide="refresh-cw" width="13"></i> Refresh</button>
+                        <button class="obs-mini-btn" id="logs-export-btn"><i data-lucide="download" width="13"></i> Export</button>
+                    </div>
+                    <div class="obs-logs-container" id="obs-logs-container">
+                        <div class="obs-empty-state">Loading logs...</div>
+                    </div>
+                </div>
+
+                <!-- ====== ERRORS TAB ====== -->
+                <div class="obs-panel" id="obs-panel-errors">
+                    <div class="obs-card">
+                        <div class="obs-card-header">
+                            <span class="obs-card-title"><i data-lucide="alert-triangle" width="14"></i> Error Tracker</span>
+                            <button class="obs-mini-btn" id="errors-refresh-btn"><i data-lucide="refresh-cw" width="13"></i></button>
+                        </div>
+                        <div id="obs-errors-list" class="obs-errors-list">
+                            <div class="obs-empty-state">No errors recorded. The system is running clean.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== SYSTEM TAB ====== -->
+                <div class="obs-panel" id="obs-panel-system">
+                    <!-- Gauge Row -->
+                    <div class="obs-gauges-row">
+                        <div class="obs-gauge-card">
+                            <canvas id="gauge-cpu" width="140" height="140"></canvas>
+                            <div class="obs-gauge-label">CPU Usage</div>
+                            <div class="obs-gauge-value" id="gauge-cpu-val">--%</div>
+                        </div>
+                        <div class="obs-gauge-card">
+                            <canvas id="gauge-memory" width="140" height="140"></canvas>
+                            <div class="obs-gauge-label">Memory Usage</div>
+                            <div class="obs-gauge-value" id="gauge-memory-val">--%</div>
+                        </div>
+                        <div class="obs-gauge-card">
+                            <canvas id="gauge-disk" width="140" height="140"></canvas>
+                            <div class="obs-gauge-label">Disk Usage</div>
+                            <div class="obs-gauge-value" id="gauge-disk-val">--%</div>
+                        </div>
+                        <div class="obs-gauge-card">
+                            <canvas id="gauge-process" width="140" height="140"></canvas>
+                            <div class="obs-gauge-label">Process Memory</div>
+                            <div class="obs-gauge-value" id="gauge-process-val">-- MB</div>
+                        </div>
+                    </div>
+
+                    <!-- System History Charts -->
+                    <div class="obs-charts-row">
+                        <div class="obs-chart-card">
+                            <div class="obs-chart-header"><span class="obs-chart-title">CPU History</span><span class="obs-chart-sub">Last 10 minutes</span></div>
+                            <canvas id="chart-cpu-history" height="100"></canvas>
+                        </div>
+                        <div class="obs-chart-card">
+                            <div class="obs-chart-header"><span class="obs-chart-title">Memory History</span><span class="obs-chart-sub">Last 10 minutes</span></div>
+                            <canvas id="chart-mem-history" height="100"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- System Details Table -->
+                    <div class="obs-card">
+                        <div class="obs-card-header"><span class="obs-card-title">System Details</span></div>
+                        <table class="obs-table" id="system-details-table">
+                            <tbody>
+                                <tr><td>CPU %</td><td id="sys-cpu">--</td></tr>
+                                <tr><td>Memory Used</td><td id="sys-mem-used">--</td></tr>
+                                <tr><td>Memory Total</td><td id="sys-mem-total">--</td></tr>
+                                <tr><td>Disk Used</td><td id="sys-disk-used">--</td></tr>
+                                <tr><td>Disk Total</td><td id="sys-disk-total">--</td></tr>
+                                <tr><td>Network Sent</td><td id="sys-net-sent">--</td></tr>
+                                <tr><td>Network Recv</td><td id="sys-net-recv">--</td></tr>
+                                <tr><td>Process Memory</td><td id="sys-proc-mem">--</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+        </main>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="app.js?v=25"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

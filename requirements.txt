@@ -1,0 +1,44 @@
+# =============================================================================
+# MCP NEXUS — Python Dependencies
+# =============================================================================
+# This file mirrors the dependencies in pyproject.toml for users who prefer
+# the traditional `pip install -r requirements.txt` workflow.
+#
+# WHY both requirements.txt AND pyproject.toml?
+# - pyproject.toml is the modern standard (PEP 621)
+# - requirements.txt is universally understood and used in CI/CD pipelines
+# - Having both ensures compatibility with all workflows
+# =============================================================================
+
+# --- Core Backend ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.10.0
+pydantic-settings>=2.6.0
+
+# --- MCP SDK ---
+mcp>=1.9.0
+
+# --- Frontend ---
+streamlit>=1.45.0
+
+# --- HTTP Client ---
+httpx>=0.28.0
+
+# --- LLM Client ---
+openai>=1.40.0
+
+# --- MCP Server Dependencies ---
+textblob>=0.18.0
+psutil>=6.0.0
+pandas>=2.0.0
+
+# --- Utilities ---
+python-dotenv>=1.1.0
+rich>=14.0.0
+
+# --- Development ---
+pytest>=8.3.0
+pytest-asyncio>=1.0.0
+pytest-cov>=6.0.0
+ruff>=0.11.0

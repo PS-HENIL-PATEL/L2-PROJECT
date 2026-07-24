@@ -1,0 +1,34 @@
+# =============================================================================
+# MCP NEXUS — Streamlit Configuration
+# =============================================================================
+# This file configures Streamlit's appearance and behavior.
+# Streamlit reads this file automatically on startup.
+#
+# WHY a custom theme?
+# Default Streamlit looks generic. A custom theme gives MCP Nexus
+# a professional, branded appearance suitable for portfolio demos.
+# =============================================================================
+
+[theme]
+# Primary accent color — used for buttons, links, and active elements
+primaryColor = "#6366f1"       # Indigo-500 (modern, professional)
+
+# Background color for the main content area
+backgroundColor = "#0f172a"    # Slate-900 (dark mode)
+
+# Background color for the sidebar
+secondaryBackgroundColor = "#1e293b"  # Slate-800
+
+# Text color
+textColor = "#e2e8f0"          # Slate-200
+
+# Font
+font = "sans serif"
+
+[server]
+# Enable wide mode by default (uses full screen width)
+headless = true
+
+[browser]
+# Don't collect usage stats
+gatherUsageStats = false
